@@ -42,7 +42,7 @@ def regression(x_train, y_train):
 def test_model(model, x_test, y_test):
 	y_test_predicted = model.predict(x_test)
 
-	rmse = math.sqrt(1/len(x_test) * sum((y_test.values - y_test_predicted)**2))
+	rmse = math.sqrt(((y_test.values.flatten() - y_test_predicted) ** 2).mean())
 	print(rmse)
 
 	plt.figure(figsize=(15, 6))
